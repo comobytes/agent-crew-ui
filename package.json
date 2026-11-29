@@ -1,0 +1,67 @@
+{
+  "name": "@comobytes/agent-crew-ui",
+  "version": "0.1.0",
+  "description": "Base components of Agent Crew and its plugins: Ant Design + styled-components, dark and light",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/comobytes/agent-crew-ui.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme/*": {
+      "types": "./dist/theme/*.d.ts",
+      "default": "./dist/theme/*.js"
+    },
+    "./*": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    }
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test \"test/*.test.ts\" \"test/*.test.tsx\"",
+    "test:package": "node scripts/smoke.mjs",
+    "gallery": "vite gallery",
+    "gallery:build": "vite build gallery",
+    "test:a11y": "npm run gallery:build && node scripts/a11y.mjs"
+  },
+  "publishConfig": { "access": "public" },
+  "peerDependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "antd": "^6.0.0",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "styled-components": "^6.1.0"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "antd": "^6.7.2",
+    "playwright": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "styled-components": "^6.7.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}
